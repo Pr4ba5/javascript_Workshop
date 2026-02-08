@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lab 2 Event Handling Exercice</title>
+
+    <style>
+        .output {
+            margin-top: 10px;
+            font-weight: bold;
+            color: green;
+        }
+    </style>
+</head>
+<body>
+    <h2>Event Handling Exercise</h2>
+
+
+    <button id="clickBtn">Click Me!</button>
+    <div class="output" id="clickOutput"></div>
+
+
+    <form id="myForm">
+        <input type="text" id="nameInput" placeholder="Enter name">
+        <button type="submit">Submit</button>
+    </form>
+
+    <div class="output" id="formOutput"></div>
+
+    <input type="text" id="changeInput" placeholder="Type something">
+    <div class="output" id="changeOutput"></div>
+
+    <script>
+        // Click button event
+
+        const clickBtn = document.getElementById("clickBtn");
+        const clickOutput = document.getElementById("clickOutput");
+        clickBtn.addEventListener("click", function() {
+            clickOutput.textContent = "Button was clicked!";
+        });
+
+        // Form submit event
+        const form = document.getElementById("myForm");
+        const formOutput = document.getElementById("formOutput");
+
+        form.addEventListener("submit", function(event) {
+            event.preventDefault(); // Prevent form from submitting normally
+            const name = document.getElementById("nameInput").value;
+            if(name == " ") {
+                formOutput.textContent = "Please enter a name.";
+            } else {
+                formOutput.textContent = "Hello, " + name + "!";
+            }
+        });
+
+        // Input change event
+        const changeInput = document.getElementById("changeInput");
+        const changeOutput = document.getElementById("changeOutput");
+        changeInput.addEventListener("input", function() {
+            changeOutput.innerText = "You typed: " + changeInput.value;
+        });
+    </script>
+    
+</body>
+</html>
